@@ -102,3 +102,6 @@ Backend: (to be added)
 
 📹 Demo Video
 (to be added)
+## 🎨 UI Prototype
+
+[Figma Prototype](https://www.figma.com/design/ffzNVBdVsgL1Phrky8pjy7?node-id=6-2&fuid=1716218980804366624) 
