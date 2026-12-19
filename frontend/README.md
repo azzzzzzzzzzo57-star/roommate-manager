@@ -1,16 +1,105 @@
-# React + Vite
+# 🏠 Roommate Manager System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**CSE251 Software Engineering — Project Bonus**
 
-Currently, two official plugins are available:
+A full-stack web application to manage shared dormitory life: supplies, routines, visitor approvals, and safety incidents.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 👥 Team Members
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Aya** (ID 24100509) — SS7 Daily Management & SS12 Visitors and Safety
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🎯 Subsystems Covered
+
+### SS7: Daily Management
+- **SupplyService**: Manage supplies, low-stock alerts
+- **RoutineService**: Manage daily/weekly/monthly routines with rotation
+- **RecurrenceStrategy**: Daily / Weekly / Monthly (OCP)
+- **Scheduler**: Auto-flags overdue tasks
+
+### SS12: Visitors and Safety
+- **VisitorRequestManager**: Submit & decide visitor requests
+- **VisitLogManager**: Check-in / Check-out / Overstay detection
+- **IncidentManager**: Report incidents & SOS
+- **EmergencyContactManager**: Manage emergency contacts
+- **AlertDispatcher**: Dispatch alerts via AlertStrategy (OCP)
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React + Vite + Tailwind CSS |
+| Backend | Node.js + Express |
+| Database | SQLite + Sequelize ORM |
+| Auth | JWT + bcrypt |
+
+---
+
+## 📁 Project Structure
+Roommate-Manager/
+├── backend/
+│ ├── models/ (Sequelize models)
+│ ├── routes/ (auth, daily, visitor, safety)
+│ ├── database.js
+│ ├── server.js
+│ └── seed.js
+└── frontend/
+└── src/
+├── pages/
+│ ├── Login.jsx
+│ ├── student/ (6 pages)
+│ └── admin/ (3 pages)
+└── services/api.js
+
+---
+
+## 🚀 How to Run
+
+### Backend
+```bash
+cd backend
+npm install
+node seed.js
+npm run dev      # http://localhost:5000
+
+cd frontend
+npm install
+npm run dev      # http://localhost:5173
+
+Role	Email	Password
+Dorm Admin	admin@test.com	123456
+Student	aya@test.com	123456
+
+🧪 Testing the Full Flow
+Login as Student → /student
+
+Submit a Visitor Request → Pending
+
+Logout → Login as Admin → /admin → Visitor Approvals → Approve
+
+Logout → Login as Student → Visitors → Check-In → Check-Out
+
+🎨 SOLID Principles Applied
+S — Each service has one responsibility
+
+O — New frequency = new RecurrenceStrategy; new alert = new AlertStrategy
+
+L — All strategy subclasses are interchangeable
+
+I — Separate interfaces for Supply and Routine services
+
+D — Services depend on abstractions
+
+🌐 Live Demo
+Frontend: (to be added)
+
+Backend: (to be added)
+
+📹 Demo Video
+(to be added)
+
